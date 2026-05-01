@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoleMate - Premium Footwear Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shoe-prints"></i>
+                    <span>Sole<span class="highlight">Mate</span></span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-link active" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="shop">Shop</a>
+                    <a href="#" class="nav-link" data-page="about">About</a>
+                    <a href="#" class="nav-link" data-page="contact">Contact</a>
+                </nav>
+                <div class="header-icons">
+                    <i class="fas fa-search search-icon" id="searchIcon"></i>
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <i class="fas fa-user user-icon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="homePage">
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">Premium Collection</span>
+                <h1>Step Into <span class="highlight">Style</span></h1>
+                <p>Discover the perfect pair of footwear that combines comfort, style, and durability. Shop the latest trends from top brands.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showShop()">Shop Now <i class="fas fa-arrow-right"></i></button>
+                    <button class="btn-secondary">Explore Collection</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Styles</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50K+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>30+</h3>
+                        <p>Top Brands</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772" alt="Hero Shoes">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Shop by Category</h2>
+                <p>Find your perfect pair from our wide collection</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="men">
+                    <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c" alt="Men's Shoes">
+                    <div class="category-info">
+                        <h3>Men's Collection</h3>
+                        <p>100+ Styles</p>
+                    </div>
+                </div>
+                <div class="category-card" data-category="women">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2" alt="Women's Shoes">
+                    <div class="category-info">
+                        <h3>Women's Collection</h3>
+                        <p>120+ Styles</p>
+                    </div>
+                </div>
+                <div class="category-card" data-category="sports">
+                    <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2" alt="Sports Shoes">
+                    <div class="category-info">
+                        <h3>Sports Shoes</h3>
+                        <p>80+ Styles</p>
+                    </div>
+                </div>
+                <div class="category-card" data-category="casual">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077" alt="Casual Shoes">
+                    <div class="category-info">
+                        <h3>Casual Collection</h3>
+                        <p>90+ Styles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products" id="shopPage" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>Best selling footwear this season</p>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">₹0</span>
+            </div>
+            <div class="cart-total">
+                <span>Shipping:</span>
+                <span>Free</span>
+            </div>
+            <div class="cart-grand-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="productDetails"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-shoe-prints"></i>
+                        <span>Sole<span class="highlight">Mate</span></span>
+                    </div>
+                    <p>Your one-stop destination for premium footwear. Style meets comfort.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Men's Footwear</a></li>
+                        <li><a href="#">Women's Footwear</a></li>
+                        <li><a href="#">Sports Shoes</a></li>
+                        <li><a href="#">Casual Shoes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street, NYC</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                        <li><i class="fas fa-envelope"></i> support@solemate.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SoleMate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
